@@ -101,17 +101,34 @@ img.qimg{max-width:100%;border-radius:14px;margin:12px 0 6px;cursor:zoom-in;back
 .ai-msg.me{background:var(--pri-soft)}
 .check{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
 .check input{width:24px;height:24px;min-height:24px;flex:0 0 auto;margin-top:3px}
-.lec{line-height:1.65;font-size:15.5px;word-break:break-word;padding:18px 16px}
-.lec h2{font-size:19px;margin:2px 0 10px;line-height:1.4}.lec h2::before{display:none}
-.lec h3{font-size:16.5px;margin:18px 0 7px;color:var(--pri);padding-bottom:5px;border-bottom:1.5px solid var(--pri-soft)}
-.lec h4{font-size:15.5px;margin:13px 0 4px}.lec h5{font-size:15px;margin:10px 0 4px}
+.lec{line-height:1.62;font-size:15.5px;word-break:break-word;padding:14px 16px 6px}
+.lec h2{font-size:19px;margin:2px 0 8px;line-height:1.4}.lec h2::before{display:none}
+.lec h3{font-size:18px;margin:2px 0 8px;line-height:1.4}
+.lec h4{font-size:15.5px;margin:20px 0 2px;color:var(--pri);padding:7px 10px;background:var(--pri-soft);border-radius:10px}
+.lec h5{font-size:15px;margin:10px 0 4px}
 .lec p{margin:0 0 7px}.lec ul,.lec ol{margin:0 0 8px;padding-left:22px}.lec li{margin:4px 0}
 .lec strong{font-weight:800;color:var(--pri)}
 .lec pre{background:#1d2230;color:#e6eaf5;border-radius:10px;padding:11px 13px;overflow-x:auto;font-size:13.5px;line-height:1.6;margin:8px 0;white-space:pre}
 .lec code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;background:var(--pri-soft);padding:1px 5px;border-radius:5px}
 .lec pre code{background:none;padding:0;color:inherit}
-.lec blockquote{margin:8px 0;padding:9px 12px;border-left:3px solid var(--warn);background:var(--warn-soft);border-radius:0 10px 10px 0}
+.lec blockquote{margin:6px 0 2px;padding:8px 11px;border-left:3px solid var(--warn);background:var(--warn-soft);border-radius:0 10px 10px 0;font-size:14.5px;color:var(--text)}
 .lec blockquote p{margin:0}
+.lec .lq{padding:11px 2px 11px;border-bottom:1px dashed var(--line)}
+.lec .lq:last-child{border-bottom:none}
+.lec .lq-stem{display:flex;gap:9px;align-items:flex-start;font-weight:600;line-height:1.62}
+.lec .lq-no{flex:0 0 auto;min-width:24px;height:24px;padding:0 6px;border-radius:8px;background:var(--pri-soft);color:var(--pri);font-size:13px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.lec .lq-body{margin:7px 0 0 33px}.lec .lq-body:empty{display:none}
+.lec .lq-body>p:last-child{margin-bottom:0}
+.lec .opts{display:grid;grid-template-columns:1fr;gap:6px;margin:2px 0}
+.lec .opts.two{grid-template-columns:1fr 1fr}
+.lec .opts .o{padding:6px 10px;background:var(--card2);border:1px solid var(--line);border-radius:9px;line-height:1.55;font-size:15px}
+.lec .opts .o.right{background:var(--ok-soft);border-color:var(--ok);font-weight:700}
+.lec .opts .o.right strong{color:var(--ok)}
+.lec .okmark{color:var(--ok);font-weight:800;white-space:nowrap}
+.lec .badmark{color:var(--bad);font-weight:800;white-space:nowrap}
+.lec .ans-label{margin:12px 0 5px;font-size:13px;font-weight:800;letter-spacing:1px;color:var(--ok)}
+.lec .ans-label.expl{color:var(--pri)}
+.lec img.qimg{margin:8px 0 2px}
 .tblwrap{overflow-x:auto;margin:8px 0;border:1px solid var(--line);border-radius:10px;-webkit-overflow-scrolling:touch}
 .lec table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.55;min-width:420px}
 .lec th,.lec td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
@@ -570,12 +587,22 @@ var lecIdx=0;
 function mdInline(t){
 t=esc(t);
 t=t.replace(/`([^`]+)`/g,"<code>$1</code>");
+t=t.replace(/\*\*（√）\*\*/g,'<span class="okmark">（√）</span>');
+t=t.replace(/\*\*（×）\*\*/g,'<span class="badmark">（×）</span>');
 t=t.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
 return t;
 }
 function mdToHtml(md){
-var lines=String(md||"").split("\n"),h="",i=0,inCode=false,code=[],list=null,table=[];
+var lines=String(md||"").split("\n"),h="",i=0,inCode=false,code=[],list=null,table=[],opts=null,inQ=false;
 function closeList(){if(list){h+="</"+list+">";list=null;}}
+function flushOpts(){
+if(!opts)return;
+var two=opts.every(function(o){return o.text.length<=16;});
+h+='<div class="opts'+(two?" two":"")+'">'+opts.map(function(o){
+return '<div class="o'+(o.right?" right":"")+'">'+mdInline(o.text)+"</div>";}).join("")+"</div>";
+opts=null;
+}
+function closeQ(){flushOpts();closeList();if(inQ){h+="</div></div>";inQ=false;}}
 function flushTable(){
 if(!table.length)return;
 var rows=table.filter(function(r){return !/^\|[\s:\-\|]+\|$/.test(r.trim());});
@@ -590,28 +617,45 @@ for(i=0;i<lines.length;i++){
 var ln=lines[i];
 if(/^\s*```/.test(ln)){
 if(inCode){h+="<pre><code>"+esc(code.join("\n"))+"</code></pre>";code=[];inCode=false;}
-else{closeList();flushTable();inCode=true;}
+else{closeList();flushOpts();flushTable();inCode=true;}
 continue;
 }
 if(inCode){code.push(ln);continue;}
-if(/^\s*\|.*\|\s*$/.test(ln)){closeList();table.push(ln);continue;}
+if(/^\s*\|.*\|\s*$/.test(ln)){closeList();flushOpts();table.push(ln);continue;}
 flushTable();
 var m;
-if(m=ln.match(/^(#{1,5})\s+(.*)$/)){closeList();var lv=Math.min(m[1].length+1,5);h+="<h"+lv+">"+mdInline(m[2])+"</h"+lv+">";}
-else if(/^\s*---+\s*$/.test(ln)){closeList();h+="<hr>";}
-else if(m=ln.match(/^\s*>\s?(.*)$/)){closeList();h+="<blockquote>"+mdInline(m[1])+"</blockquote>";}
-else if(m=ln.match(/^\s*[-*]\s+(.*)$/)){if(list!=="ul"){closeList();h+="<ul>";list="ul";}h+="<li>"+mdInline(m[1])+"</li>";}
-else if(m=ln.match(/^\s*\d+[\.、]\s+(.*)$/)){if(list!=="ol"){closeList();h+="<ol>";list="ol";}h+="<li>"+mdInline(m[1])+"</li>";}
-else if(ln.trim()===""){closeList();}
-else{closeList();h+="<p>"+mdInline(ln)+"</p>";}
+if(m=ln.match(/^####\s+(\d+)[.、]\s*(.*)$/)){
+closeQ();
+h+='<div class="lq"><div class="lq-stem"><span class="lq-no">'+m[1]+'</span><span>'+mdInline(m[2])+'</span></div><div class="lq-body">';
+inQ=true;
+}
+else if(m=ln.match(/^(#{1,3})\s+(.*)$/)){closeQ();var lv=Math.min(m[1].length+1,5);h+="<h"+lv+">"+mdInline(m[2])+"</h"+lv+">";}
+else if(m=ln.match(/^!\[([^\]]*)\]\(([^)]+)\)\s*$/)){closeList();flushOpts();h+='<img class="qimg" src="'+esc(m[2])+'" alt="'+esc(m[1])+'" onclick="zoomImg(this.src)">';}
+else if(/^\s*---+\s*$/.test(ln)){closeList();flushOpts();h+="<hr>";}
+else if(m=ln.match(/^\s*>\s?(.*)$/)){closeList();flushOpts();h+="<blockquote>"+mdInline(m[1])+"</blockquote>";}
+else if(m=ln.match(/^\s*-\s+(\*\*)?([A-D])[.、]\s*(.*)$/)){
+closeList();
+if(!opts)opts=[];
+opts.push({right:!!m[1],text:(m[1]?"**":"")+m[2]+". "+m[3]});
+}
+else if(m=ln.match(/^\s*[-*]\s+(.*)$/)){flushOpts();if(list!=="ul"){closeList();h+="<ul>";list="ul";}h+="<li>"+mdInline(m[1])+"</li>";}
+else if(m=ln.match(/^\s*\d+[.、]\s+(.*)$/)){flushOpts();if(list!=="ol"){closeList();h+="<ol>";list="ol";}h+="<li>"+mdInline(m[1])+"</li>";}
+else if(ln.trim()===""){closeList();flushOpts();}
+else{
+closeList();flushOpts();
+var t=ln.trim();
+if(t==="**参考答案**")h+='<p class="ans-label">参考答案</p>';
+else if(t==="**解析**")h+='<p class="ans-label expl">解析</p>';
+else h+="<p>"+mdInline(ln)+"</p>";
+}
 }
 if(inCode)h+="<pre><code>"+esc(code.join("\n"))+"</code></pre>";
-closeList();flushTable();
+closeQ();flushTable();
 return h;
 }
 function vLecture(){
 var data=window.LECTURE||[];
-var h=head("知识点讲义","精简版 · 完整题目+答案 · 重点加粗");
+var h=head("知识点讲义","标准题目版 · 答案填入 · 重点加粗");
 if(!data.length)return h+'<div class="card empty">讲义未内置</div>';
 if(lecIdx<0||lecIdx>=data.length)lecIdx=0;
 h+='<div class="chips">'+data.map(function(c,i){return '<button class="chip '+(i===lecIdx?'on':'')+'" onclick="lecIdx='+i+';render()">'+esc(i===0?"使用说明":"第"+i+"章")+'</button>';}).join("")+'</div>';
@@ -632,7 +676,7 @@ var attempts=0,correct=0;
 S.questions.forEach(function(q){(q.history||[]).forEach(function(h){attempts++;if(h.correct)correct++;});});
 var acc=attempts?Math.round(correct/attempts*100):0;
 var h=head("期末复习","四科刷题 · 本地保存 · 离线可用");
-h+='<div class="card hero"><h2>单片机知识点讲义</h2><p class="muted">精简讲义：完整题目+正确答案，重点加粗 · 按章跳转 · 离线可看</p><button class="sec" onclick="go(\'lecture\')">打开讲义</button></div>';
+h+='<div class="card hero"><h2>单片机知识点讲义</h2><p class="muted">标准题目版：填空答案填入、单选全选项、判断标对错、主观题完整答案 · 按章跳转 · 离线可看</p><button class="sec" onclick="go(\'lecture\')">打开讲义</button></div>';
 if(S.session&&S.session.qids&&S.session.qids.length&&!S.session.submitted){
 var ses=S.session,answered=Object.keys(ses.answers||{}).length;
 h+='<div class="card hero"><h2>继续上次</h2><p class="muted">'+esc(ses.label||"练习")+' · '+(ses.mode==="exam"?"模拟考试":"练习模式")+' · 已答 '+answered+'/'+ses.qids.length+' · 第 '+((ses.idx||0)+1)+' 题</p><div class="row"><button class="sec grow" onclick="resumeSession()">继续刷题</button><button class="ghost" style="color:#fff" onclick="discardSession()">放弃</button></div></div>';
