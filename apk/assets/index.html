@@ -906,12 +906,10 @@ return '<div class="cd-card" onclick="setup.subject=\''+s.id+'\';go(\'practice\'
 +'<div class="cd-days">'+(dl===null?'—':dl>0?dl+' <small>天后考试</small>':dl===0?'<small>今天考试</small>':'<small>已考完</small>')+'</div>'
 +'<div class="cd-meta">'+st.total+' 题 · 已做 '+st.done+'</div></div>';
 }).join("")+'</div>';
-/* 继续刷题 / 讲义入口 */
+/* 继续刷题入口（讲义走底部导航，首页不再重复） */
 if(S.session&&S.session.qids&&S.session.qids.length&&!S.session.submitted){
 var ses=S.session,answered=Object.keys(ses.answers||{}).length;
 h+='<div class="card hero" onclick="resumeSession()"><h2>继续上次刷题</h2><p>'+esc(ses.label||"练习")+' · 已答 '+answered+'/'+ses.qids.length+' · 第 '+((ses.idx||0)+1)+' 题</p><div class="row"><button class="sec grow" onclick="resumeSession()">继续刷题</button><button class="ghost" style="color:#fff" onclick="event.stopPropagation();discardSession()">放弃</button></div></div>';
-}else{
-h+='<div class="card hero" onclick="go(\'lecture\')"><h2>单片机知识点讲义</h2><p>标准题目版 · 答案填入 · 按章跳转 · 离线可看，可遮答案自测</p><button class="sec" onclick="go(\'lecture\')">打开讲义</button></div>';
 }
 /* 快捷入口模块 */
 h+='<div class="sec-title">快捷刷题</div><div class="quick-grid">'
