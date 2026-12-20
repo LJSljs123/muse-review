@@ -30,8 +30,8 @@ echo "== aapt2 link =="
   --java "$BUILD/gen" \
   --min-sdk-version 26 \
   --target-sdk-version 34 \
-  --version-code 17 \
-  --version-name 1.3.2 \
+  --version-code 18 \
+  --version-name 1.4.0 \
   -o "$BUILD/unsigned.apk" \
   "$BUILD/compiled/res.zip"
 

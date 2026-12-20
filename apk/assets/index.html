@@ -300,6 +300,38 @@ pre.code,.lec pre{max-width:100%}
   .ansgrid{grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}
   button:hover,.chip:hover,.opt:hover{filter:brightness(.985)}
 }
+
+/* ---- v1.4.0 全页面审计精修（参考 Anki 先回忆后揭示/少操作、墨墨卡片与进度、开源题库分区） ---- */
+html,body{overflow-x:hidden}
+.quiz-top,.lec-bar{margin-left:-12px;margin-right:-12px}
+@media(min-width:600px){.quiz-top,.lec-bar{margin-left:-22px;margin-right:-22px;padding-left:22px;padding-right:22px}}
+@media(min-width:1025px){.quiz-top,.lec-bar{margin-left:-28px;margin-right:-28px;padding-left:28px;padding-right:28px}}
+/* 首页倒计时：手机2x2完整可见，不再横滑截断 */
+@media(max-width:599px){.cd-strip{display:grid;grid-template-columns:1fr 1fr;overflow:visible}.cd-card{width:auto;padding:12px 14px}}
+/* 章节卡紧凑：整卡可点，按钮不再占大块 */
+.chap-card{cursor:pointer;padding:14px 16px}
+.chap-card button{min-height:42px;margin-top:10px!important;font-size:14px}
+.chap-meta{margin:7px 0 9px}
+/* 题库筛选区紧凑 */
+body[data-view="bank"] .card{padding:14px 16px}
+body[data-view="bank"] label{margin:10px 0 5px}
+.qcard .bank-actions button{min-height:38px}
+/* 答题工具行紧凑，不抢答案区 */
+.toolrow button{min-height:40px;font-size:13.5px;padding:7px 8px}
+/* 设置表单紧凑 */
+body[data-view="settings"] label{margin:11px 0 5px}
+body[data-view="settings"] .card{padding:16px}
+/* 弹窗可滚不超屏 */
+.sheet{max-height:calc(100dvh - 36px);overflow-y:auto}
+/* 桌面/平板首页 hero 与概览不再半宽留空 */
+@media(min-width:600px){
+ body[data-view="home"] .hero,body[data-view="home"] .card:has(.ring){grid-column:1/-1}
+ body[data-view="result"] .hero{grid-column:1/-1}
+}
+/* 键盘/无障碍与减动效 */
+button:focus-visible,.chip:focus-visible,.opt:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:700px){pre.code,.lec pre{white-space:pre-wrap;word-break:break-word;font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -969,9 +1001,7 @@ S.session={mode:"practice",kind:"chapter",chapterId:cid,subjectId:c.subjectId,la
 qids:qs.map(function(q){return q.id;}),idx:0,answers:{},recorded:{},startedAt:Date.now(),durationSec:0,remaining:0,submitted:false};
 save(true);view="quiz";render();
 };
-if(S.session&&!S.session.submitted&&S.session.chapterId!==cid)
-confirmBox("覆盖上次进度？","已有未完成的刷题，开始本章将覆盖它。","开始本章").then(function(ok){if(ok)begin();});
-else begin();
+begin();
 }
 function startLectureChapter(){
 var chs=S.chapters.filter(function(c){return c.subjectId==="s2";});
@@ -1012,16 +1042,14 @@ var pool=poolFor(setup).slice();
 if(setup.order==="rand")pool.sort(function(){return Math.random()-0.5;});
 if(setup.count>0)pool=pool.slice(0,setup.count);
 var begin=function(){startSession(pool,setup.mode,labelFor(setup),setup.minutes);};
-if(S.session&&!S.session.submitted)confirmBox("覆盖上次进度？","已有未完成的刷题，开始新卷将覆盖它。","开始新卷").then(function(ok){if(ok)begin();});
-else begin();
+begin();
 }
 function quickStart(source,sid){
 var cfg={source:source,subject:sid||"",chapter:"all"};
 var pool=poolFor(cfg);
 if(!pool.length){toast("该范围暂无题目");return;}
 var begin=function(){startSession(pool,"practice",labelFor(cfg),0);};
-if(S.session&&!S.session.submitted)confirmBox("覆盖上次进度？","已有未完成的刷题，开始新卷将覆盖它。","开始").then(function(ok){if(ok)begin();});
-else begin();
+begin();
 }
 /* ============ 答题页 ============ */
 function recordAnswer(q,correct){
