@@ -218,6 +218,88 @@ details.card summary{font-weight:800;font-size:16px;cursor:pointer;list-style:no
 .hide-ans .lec .lq.revealed .okmark{color:var(--ok);background:none}
 .hide-ans .lec .lq.revealed .badmark{color:var(--bad);background:none}
 .hide-ans .lec .lq.revealed .a-zone{filter:none;opacity:1;pointer-events:auto}
+
+/* ---- v1.3.2 三端自适应：手机 / 平板 / 电脑 ---- */
+:root{--pad:clamp(14px,2.4vw,24px);--gap:clamp(10px,1.6vw,16px)}
+body{font-size:clamp(15px,.35vw + 14px,16.5px);line-height:1.68}
+#app{width:100%;max-width:720px;padding:14px 14px 96px}
+header.top h1{font-size:clamp(21px,1.2vw + 17px,28px)}
+.card{padding:clamp(14px,1.8vw,20px);margin-bottom:var(--gap);border-radius:16px}
+button{min-height:44px;padding:9px 14px;font-size:14.5px;border-radius:12px}
+button.sm{min-height:38px;padding:7px 11px;font-size:13px}
+input,select,textarea{min-height:44px;padding:10px 12px;border-radius:12px}
+.chip{min-height:38px;padding:7px 13px;font-size:13.5px}
+.opt{min-height:48px;padding:12px 13px;margin-bottom:8px;font-size:15px}
+.stem{font-size:clamp(16px,.45vw + 14.5px,18px);line-height:1.72}
+.lec{font-size:clamp(15.5px,.35vw + 14.5px,17px);line-height:1.78}
+.quick{padding:12px 4px 10px}.stat{padding:12px 4px}.stat b{font-size:clamp(21px,1vw + 18px,27px)}
+nav.bottom{max-width:720px;margin:0 auto}
+.actionbar .ab-row{max-width:720px}.actionbar button{min-height:48px}
+.sheet{max-width:760px}
+img.qimg{width:auto;max-width:100%;height:auto}
+pre.code,.lec pre{max-width:100%}
+@media (max-width:420px){
+  #app{padding-left:12px;padding-right:12px}
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .quick-grid{gap:8px}.quick .q-ic{font-size:19px}
+  .actionbar .ab-side{flex-basis:82px}
+  .lec .opts.two{grid-template-columns:1fr}
+  .qcard .bank-actions button{font-size:12.5px}
+}
+@media (min-width:600px) and (max-width:1024px){
+  #app{max-width:980px;padding:20px 22px 104px}
+  nav.bottom{left:50%;right:auto;transform:translateX(-50%);width:min(680px,calc(100% - 32px));bottom:12px;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding-bottom:4px}
+  .cd-strip{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}
+  .cd-card{width:auto}
+  body[data-view="home"] #app,body[data-view="practice"] #app,body[data-view="stats"] #app,body[data-view="settings"] #app{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--gap);align-items:start}
+  body[data-view="home"] header.top,body[data-view="home"] .cd-strip,body[data-view="home"] .sec-title,
+  body[data-view="practice"] header.top,body[data-view="practice"] .chips,body[data-view="practice"] .hero,
+  body[data-view="stats"] header.top,body[data-view="stats"] .grid3,
+  body[data-view="settings"] header.top{grid-column:1/-1}
+  body[data-view="home"] .quick-grid{grid-column:1/-1}
+  body[data-view="practice"] .card:not(.chap-card){grid-column:1/-1}
+  #bankList{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:start}
+  #bankList>.sec,#bankList>.empty{grid-column:1/-1}
+  #bankList .qcard{margin-bottom:0}
+  .lec{padding:22px 26px 12px}
+  .sheet{border-radius:22px;margin-bottom:18px}
+  .modal{align-items:center;padding:20px}
+}
+@media (min-width:900px){
+  body[data-view="quiz"] #app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap);align-items:start}
+  body[data-view="quiz"] .quiz-top{grid-column:1/-1}
+  body[data-view="quiz"] #app:not(:has(.azone)) .qzone{grid-column:1/-1;width:min(860px,100%);margin:0 auto}
+  body[data-view="quiz"] .qzone,body[data-view="quiz"] .azone{margin-bottom:0;min-width:0}
+  body[data-view="quiz"] #app>.hero,body[data-view="quiz"] #app>.row{grid-column:1/-1}
+  body[data-view="quiz"] .azone{position:sticky;top:92px;max-height:calc(100vh - 190px);overflow-y:auto}
+}
+@media (min-width:1025px){
+  body{padding-left:92px}
+  #app{max-width:1240px;padding:24px 28px 56px}
+  nav.bottom{left:0;right:auto;top:0;bottom:0;width:92px;max-width:none;transform:none;flex-direction:column;justify-content:center;gap:6px;border-top:none;border-right:1px solid var(--line);padding:16px 10px}
+  nav.bottom button{flex:0 0 auto;min-height:62px;font-size:12px}
+  nav.bottom button.on{background:var(--pri-soft)}
+  .actionbar{left:92px;padding:10px 28px 14px}
+  .actionbar .ab-row{max-width:1184px}
+  .quiz-top,.lec-bar{margin-left:-28px;margin-right:-28px;padding-left:28px;padding-right:28px}
+  .cd-strip{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}
+  .cd-card{width:auto}
+  body[data-view="home"] #app,body[data-view="practice"] #app,body[data-view="stats"] #app,body[data-view="settings"] #app,body[data-view="result"] #app{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--gap);align-items:start}
+  body[data-view="home"] header.top,body[data-view="home"] .cd-strip,body[data-view="home"] .sec-title,body[data-view="home"] .quick-grid,
+  body[data-view="practice"] header.top,body[data-view="practice"] .chips,body[data-view="practice"] .hero,body[data-view="practice"] .card:not(.chap-card),
+  body[data-view="stats"] header.top,body[data-view="stats"] .grid3,body[data-view="settings"] header.top{grid-column:1/-1}
+  body[data-view="home"] .card:has(.subj-row){display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+  body[data-view="home"] .subj-row{border-bottom:1px solid var(--line)}
+  #bankList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:start}
+  #bankList>.sec,#bankList>.empty{grid-column:1/-1}
+  #bankList .qcard{margin-bottom:0}
+  .lec{max-width:960px;margin:0 auto;padding:24px 32px 14px}
+  .lec-bar .chips{justify-content:center}
+  .sheet{max-width:860px;border-radius:22px;margin-bottom:24px}
+  .modal{align-items:center;padding:24px}
+  .ansgrid{grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}
+  button:hover,.chip:hover,.opt:hover{filter:brightness(.985)}
+}
 </style>
 </head>
 <body>
@@ -653,6 +735,7 @@ if(t==="auto")document.documentElement.removeAttribute("data-theme");
 else document.documentElement.setAttribute("data-theme",t);
 }
 function render(){
+document.body.dataset.view=view;
 applyTheme();renderNav();clearInterval(quizTimer);
 $("nav").style.display=(view==="quiz")?"none":"flex";
 $("app").style.paddingBottom=(view==="quiz")?"110px":"100px";
