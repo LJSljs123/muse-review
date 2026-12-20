@@ -10,7 +10,10 @@ import android.os.Bundle;
 import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyProperties;
 import android.util.Base64;
+import android.graphics.Color;
+import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -194,6 +197,24 @@ public class MainActivity extends Activity {
                     .setKeySize(256)
                     .build());
             return generator.generateKey();
+        }
+
+        @JavascriptInterface
+        public void setSystemBars(final boolean dark) {
+            runOnUiThread(() -> {
+                Window w = getWindow();
+                w.setStatusBarColor(Color.parseColor(dark ? "#101218" : "#F4F5F7"));
+                w.setNavigationBarColor(Color.parseColor(dark ? "#1A1D27" : "#FFFFFF"));
+                int flags = w.getDecorView().getSystemUiVisibility();
+                if (dark) {
+                    flags &= ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                    flags &= ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                } else {
+                    flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                    flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                }
+                w.getDecorView().setSystemUiVisibility(flags);
+            });
         }
 
         @JavascriptInterface
