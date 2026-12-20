@@ -17,14 +17,14 @@
 @media(prefers-color-scheme:dark){:root{--bg:#101218;--card:#1a1d27;--card2:#212533;--text:#eceef4;--muted:#979daa;--line:#2b2f3e;--pri:#7d9bff;--pri2:#a78bfa;--pri-soft:rgba(125,155,255,.12);--ok-soft:rgba(14,159,110,.16);--bad-soft:rgba(224,49,49,.14);--warn-soft:rgba(217,119,6,.16);--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);--nav-bg:rgba(26,29,39,.95);--code-bg:#0d1017}}
 html[data-theme=dark]{--bg:#101218;--card:#1a1d27;--card2:#212533;--text:#eceef4;--muted:#979daa;--line:#2b2f3e;--pri:#7d9bff;--pri2:#a78bfa;--pri-soft:rgba(125,155,255,.12);--ok-soft:rgba(14,159,110,.16);--bad-soft:rgba(224,49,49,.14);--warn-soft:rgba(217,119,6,.16);--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);--nav-bg:rgba(26,29,39,.95);--code-bg:#0d1017}
 html[data-theme=light]{--bg:#f4f5f7;--card:#ffffff;--card2:#f7f8fa;--text:#1c1f26;--muted:#8a8f9c;--line:#e7e9ee;--pri:#2f54eb;--pri2:#5b3df0;--pri-soft:rgba(47,84,235,.07);--ok-soft:rgba(14,159,110,.09);--bad-soft:rgba(224,49,49,.07);--warn-soft:rgba(217,119,6,.10);--shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.05);--nav-bg:rgba(255,255,255,.94);--code-bg:#171b26}
-body{margin:0;font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);font-size:15.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
-#app{max-width:720px;margin:0 auto;padding:18px 14px 100px}
+body{margin:0;font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased}
+#app{max-width:720px;margin:0 auto;padding:16px 16px 104px}
 header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:2px 2px 14px}
 header.top h1{font-size:23px;margin:0;letter-spacing:.3px;line-height:1.3;font-weight:800}
 header.top .sub{color:var(--muted);font-size:13px;margin-top:3px}
 .sec-title{font-size:15px;font-weight:800;margin:20px 2px 10px;display:flex;align-items:center;justify-content:space-between}
 .sec-title .more{font-size:13px;color:var(--pri);font-weight:600;background:none;border:none;min-height:0;padding:4px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}
 .card h2{font-size:16px;margin:0 0 10px;font-weight:800}
 .card h3{font-size:15px;margin:14px 0 6px}
 .hero{background:linear-gradient(130deg,#2f54eb,#5b3df0);color:#fff;border:none;padding:18px}
@@ -67,22 +67,23 @@ nav.bottom button.on svg{stroke-width:2.2}
 .quiz-top .qt-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
 .quiz-top .exit{background:var(--card);border:1px solid var(--line);color:var(--text);min-height:38px;padding:6px 13px;font-size:13.5px;border-radius:99px}
 .quiz-top .bar{margin-top:10px}
-.qzone{padding:18px 16px 14px}
+.qzone{padding:18px 18px 16px}
 .zone-label{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--muted);margin-bottom:10px}
 .zone-label::after{content:"";flex:1;height:1px;background:var(--line)}
-.azone{padding:0;overflow:hidden;animation:slideUp .28s ease}
+.azone{padding:0;overflow:hidden;animation:slideUp .28s ease;scroll-margin-top:98px}
 @keyframes slideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.azone .verdict{display:flex;align-items:center;gap:9px;padding:13px 16px;font-size:16px;font-weight:800}
+.azone .verdict{display:flex;align-items:center;gap:10px;padding:15px 18px;font-size:17px;font-weight:800}
 .azone .verdict.ok{background:var(--ok-soft);color:var(--ok)}
 .azone .verdict.bad{background:var(--bad-soft);color:var(--bad)}
 .azone .verdict .v-ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:15px;flex:0 0 auto}
 .azone .verdict.ok .v-ic{background:var(--ok)}.azone .verdict.bad .v-ic{background:var(--bad)}
-.azone .a-body{padding:14px 16px 16px}
-.a-sec{margin-bottom:14px}.a-sec:last-child{margin-bottom:0}
+.azone .a-body{padding:16px 18px 18px}
+.a-sec{margin-bottom:18px}.a-sec:last-child{margin-bottom:0}
 .a-sec .a-label{font-size:12px;font-weight:800;letter-spacing:1.5px;margin-bottom:6px}
 .a-sec.ans .a-label{color:var(--ok)}.a-sec.mine .a-label{color:var(--pri)}.a-sec.expl .a-label{color:var(--warn)}
-.a-sec .a-content{background:var(--card2);border:1px solid var(--line);border-radius:13px;padding:12px 14px;line-height:1.75;word-break:break-word}
-.a-sec.ans .a-content{background:var(--ok-soft);border-color:transparent;font-weight:600}
+.a-sec .a-content{padding:2px 0;line-height:1.85;font-size:16px;word-break:break-word}
+.a-sec.mine .a-content{background:var(--bad-soft);border-radius:12px;padding:11px 14px}
+.a-sec.ans .a-content{background:var(--ok-soft);border-radius:14px;padding:14px 16px;font-weight:600;line-height:1.8}
 .actionbar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--nav-bg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
 .actionbar .ab-row{display:flex;gap:10px;max-width:720px;margin:0 auto}
 .actionbar button{min-height:52px;font-size:15.5px;border-radius:14px}
@@ -102,7 +103,7 @@ nav.bottom button.on svg{stroke-width:2.2}
 .tag.sub-jianda{background:#7048e8}.tag.sub-fenxi{background:#0b7285}.tag.sub-sheji{background:#1971c2}
 .tag.sub-biancheng{background:#2b8a3e}.tag.sub-zonghe{background:#d9480f}.tag.sub-zichu{background:#9775fa}
 .tag.type{background:var(--card2);border:1px solid var(--line);color:var(--muted)}
-.stem{font-size:16.5px;line-height:1.75;word-break:break-word;margin:4px 0 14px;font-weight:600}
+.stem{font-size:17px;line-height:1.8;word-break:break-word;margin:4px 0 14px;font-weight:600}
 .stem p,.rich p{margin:0 0 10px}.stem p:last-child,.rich p:last-child{margin-bottom:0}
 .rich{line-height:1.75;word-break:break-word}
 .rich .pt{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px 13px;margin:0 0 9px}
@@ -113,8 +114,9 @@ pre.code{background:var(--code-bg);color:#e6eaf5;border-radius:13px;padding:14px
 .explain .ans-line.mine{color:var(--pri)}
 .explain h4{margin:12px 0 6px;font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--warn)}
 .empty{text-align:center;color:var(--muted);padding:38px 18px;line-height:1.75}.empty .big{font-size:38px;margin-bottom:6px}
-.qcard{padding:15px 16px}
-.qcard .stem{font-size:15px;line-height:1.65;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:2px 0 10px;cursor:pointer}
+.qcard{padding:16px 18px}
+.qcard .bank-actions{display:flex;gap:7px}.qcard .bank-actions button{flex:1;padding:8px 2px;font-size:13px;white-space:nowrap;min-height:42px}
+.qcard .stem{font-size:16px;line-height:1.75;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:2px 0 10px;cursor:pointer}
 .qcard .ans-preview{display:flex;gap:8px;align-items:baseline;background:var(--ok-soft);border-radius:11px;padding:9px 12px;margin-bottom:11px;font-size:13.5px}
 .qcard .ans-preview .ap-label{flex:0 0 auto;font-size:11.5px;font-weight:800;letter-spacing:1px;color:var(--ok)}
 .qcard .ans-preview .ap-text{color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -150,6 +152,7 @@ img.qimg{max-width:100%;border-radius:13px;margin:6px 0;cursor:zoom-in;backgroun
 .imgzoom-bar{position:absolute;top:0;left:0;right:0;display:flex;gap:10px;justify-content:center;padding:14px;z-index:2}
 .imgzoom-body{overflow:auto;height:100%;padding:76px 0 28px;-webkit-overflow-scrolling:touch}
 .imgzoom-body img{display:block;margin:0 auto;background:#fff}
+details.card summary{font-weight:800;font-size:16px;cursor:pointer;list-style:none}details.card summary::-webkit-details-marker{display:none}details.card summary::after{content:" ▸";color:var(--muted)}details.card[open] summary::after{content:" ▾"}
 .switchrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 .switchrow:last-child{border-bottom:none}
 .spinner{width:20px;height:20px;border:3px solid var(--line);border-top-color:var(--pri);border-radius:50%;animation:sp .8s linear infinite;display:inline-block;vertical-align:-4px}
@@ -167,27 +170,27 @@ img.qimg{max-width:100%;border-radius:13px;margin:6px 0;cursor:zoom-in;backgroun
 /* ---- 讲义 ---- */
 .lec-bar{position:sticky;top:0;z-index:40;background:var(--bg);margin:-18px -14px 10px;padding:12px 14px 4px;border-bottom:1px solid var(--line)}
 .lec-bar .chips{padding-bottom:6px}
-.lec{line-height:1.7;font-size:15px;word-break:break-word;padding:16px 16px 8px}
+.lec{line-height:1.82;font-size:16px;word-break:break-word;padding:18px 18px 10px}
 .lec h2{font-size:18px;margin:0 0 8px;line-height:1.45}
 .lec h3{font-size:17px;margin:0 0 8px;line-height:1.45}
-.lec h4{font-size:14.5px;margin:18px 0 8px;color:var(--pri);padding:7px 11px;background:var(--pri-soft);border-radius:10px}
+.lec h4{font-size:15px;margin:24px 0 10px;color:var(--pri);padding:7px 11px;background:var(--pri-soft);border-radius:10px}
 .lec h5{font-size:14.5px;margin:10px 0 4px}
 .lec p{margin:0 0 7px}.lec ul,.lec ol{margin:0 0 8px;padding-left:22px}.lec li{margin:4px 0}
-.lec strong{font-weight:800;color:var(--pri)}
+.lec strong{font-weight:800;color:var(--ok)}
 .lec pre{background:var(--code-bg);color:#e6eaf5;border-radius:11px;padding:12px 14px;overflow-x:auto;font-size:13px;line-height:1.65;margin:8px 0;white-space:pre}
 .lec code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;background:var(--pri-soft);padding:1px 5px;border-radius:5px}
 .lec pre code{background:none;padding:0;color:inherit}
 .lec blockquote{margin:6px 0 10px;padding:9px 12px;border-left:3px solid var(--warn);background:var(--warn-soft);border-radius:0 10px 10px 0;font-size:14px}
 .lec blockquote p{margin:0}
-.lec .lq{padding:13px 0;border-bottom:1px solid var(--line)}
+.lec .lq{padding:17px 0;border-bottom:1px solid var(--line)}
 .lec .lq:last-child{border-bottom:none}
-.lec .lq-stem{display:flex;gap:9px;align-items:flex-start;font-weight:600;line-height:1.65}
+.lec .lq-stem{display:flex;gap:10px;align-items:flex-start;font-weight:500;line-height:1.8}
 .lec .lq-no{flex:0 0 auto;min-width:24px;height:24px;padding:0 6px;border-radius:8px;background:var(--pri-soft);color:var(--pri);font-size:13px;font-weight:800;display:grid;place-items:center;margin-top:1px}
 .lec .lq-body{margin:9px 0 0 33px}.lec .lq-body:empty{display:none}
 .lec .lq-body>p:last-child{margin-bottom:0}
 .lec .opts{display:grid;grid-template-columns:1fr;gap:7px;margin:2px 0}
 .lec .opts.two{grid-template-columns:1fr 1fr}
-.lec .opts .o{padding:8px 11px;background:var(--card2);border:1px solid var(--line);border-radius:10px;line-height:1.55;font-size:14.5px}
+.lec .opts .o{padding:11px 13px;background:var(--card2);border:1px solid var(--line);border-radius:12px;line-height:1.65;font-size:15.5px}
 .lec .opts .o.right{background:var(--ok-soft);border-color:var(--ok);font-weight:700}
 .lec .opts .o.right strong{color:var(--ok)}
 .lec .okmark{color:var(--ok);font-weight:800;white-space:nowrap}
@@ -210,7 +213,7 @@ img.qimg{max-width:100%;border-radius:13px;margin:6px 0;cursor:zoom-in;backgroun
 .hide-ans .lec .opts .o.right{background:var(--card2);border-color:var(--line);font-weight:400}
 .hide-ans .lec .okmark,.hide-ans .lec .badmark{color:transparent;background:var(--line);border-radius:4px}
 .hide-ans .lec .lq .a-zone{filter:blur(7px);opacity:.55;pointer-events:none}
-.hide-ans .lec .lq.revealed strong{color:var(--pri);background:none}
+.hide-ans .lec .lq.revealed strong{color:var(--ok);background:none}
 .hide-ans .lec .lq.revealed .opts .o.right{background:var(--ok-soft);border-color:var(--ok);font-weight:700}
 .hide-ans .lec .lq.revealed .okmark{color:var(--ok);background:none}
 .hide-ans .lec .lq.revealed .badmark{color:var(--bad);background:none}
@@ -661,6 +664,7 @@ else if(view==="stats")$("app").innerHTML=vStats();
 else if(view==="settings")$("app").innerHTML=vSettings();
 else if(view==="quiz"){$("app").innerHTML=vQuiz();startQuizTimer();}
 window.scrollTo(0,0);
+if(view==="lecture"){var ac=document.querySelector('.lec-bar .chip.on');if(ac)ac.scrollIntoView({inline:'center',block:'nearest'});}
 }
 function head(title,sub){return '<header class="top"><div><h1>'+esc(title)+'</h1><div class="sub">'+esc(sub||"")+'</div></div></header>';}
 function subjStats(sid){
@@ -790,9 +794,9 @@ return '<div class="cd-card" onclick="setup.subject=\''+s.id+'\';go(\'practice\'
 /* 继续刷题 / 讲义入口 */
 if(S.session&&S.session.qids&&S.session.qids.length&&!S.session.submitted){
 var ses=S.session,answered=Object.keys(ses.answers||{}).length;
-h+='<div class="card hero"><h2>继续上次刷题</h2><p>'+esc(ses.label||"练习")+' · 已答 '+answered+'/'+ses.qids.length+' · 第 '+((ses.idx||0)+1)+' 题</p><div class="row"><button class="sec grow" onclick="resumeSession()">继续刷题</button><button class="ghost" style="color:#fff" onclick="discardSession()">放弃</button></div></div>';
+h+='<div class="card hero" onclick="resumeSession()"><h2>继续上次刷题</h2><p>'+esc(ses.label||"练习")+' · 已答 '+answered+'/'+ses.qids.length+' · 第 '+((ses.idx||0)+1)+' 题</p><div class="row"><button class="sec grow" onclick="resumeSession()">继续刷题</button><button class="ghost" style="color:#fff" onclick="event.stopPropagation();discardSession()">放弃</button></div></div>';
 }else{
-h+='<div class="card hero"><h2>单片机知识点讲义</h2><p>标准题目版 · 答案填入 · 按章跳转 · 离线可看，可遮答案自测</p><button class="sec" onclick="go(\'lecture\')">打开讲义</button></div>';
+h+='<div class="card hero" onclick="go(\'lecture\')"><h2>单片机知识点讲义</h2><p>标准题目版 · 答案填入 · 按章跳转 · 离线可看，可遮答案自测</p><button class="sec" onclick="go(\'lecture\')">打开讲义</button></div>';
 }
 /* 快捷入口模块 */
 h+='<div class="sec-title">快捷刷题</div><div class="quick-grid">'
@@ -841,8 +845,7 @@ setup.subject=withCh?withCh.id:S.subjects[0].id;
 }
 var h=head("刷题","按章成套刷：一次刷完一章全部题");
 if(S.session&&!S.session.submitted)h+='<div class="card hero"><h2>有未完成的刷题</h2><p class="muted">'+esc(S.session.label||"")+' · 第 '+((S.session.idx||0)+1)+' / '+S.session.qids.length+' 题 · 已答 '+Object.keys(S.session.answers||{}).length+'</p><button class="sec" onclick="resumeSession()">继续上次</button></div>';
-h+='<div class="card"><h2>按章成套刷</h2><p class="muted small">选科目，点章节开始：本章全部题按填空 → 单选 → 判断 → 主观题顺序刷，进度自动保存，可中途退出续刷。</p>'
-+'<div class="chips">'+S.subjects.map(function(s){return '<button class="chip '+(setup.subject===s.id?'on':'')+'" onclick="setup.subject=\''+s.id+'\';render()"><span class="dot" style="background:'+s.color+'"></span> '+esc(s.name)+'</button>';}).join("")+'</div></div>';
+h+='<div class="chips" style="margin-bottom:6px">'+S.subjects.map(function(s){return '<button class="chip '+(setup.subject===s.id?'on':'')+'" onclick="setup.subject=\''+s.id+'\';render()"><span class="dot" style="background:'+s.color+'"></span> '+esc(s.name)+'</button>';}).join("")+'</div>';
 var chs=S.chapters.filter(function(c){return c.subjectId===setup.subject;});
 if(!chs.length)h+='<div class="card empty"><p>本科还没有章节</p><p class="small">先到题库新建章节并加题。</p><button onclick="go(\'bank\')">去题库</button></div>';
 chs.forEach(function(c){
@@ -851,7 +854,7 @@ var done=qs.filter(function(q){return q.history&&q.history.length;}).length;
 var wrong=qs.filter(function(q){return q.wrong&&!q.mastered;}).length;
 var cur=S.session&&!S.session.submitted&&S.session.chapterId===c.id;
 var pct=qs.length?Math.round(done/qs.length*100):0;
-h+='<div class="card chap-card"><h3>'+esc(c.name)+'</h3>'
+h+='<div class="card chap-card" onclick="'+(cur?'resumeSession()':'startChapter(\''+c.id+'\')')+'"><h3>'+esc(c.name)+'</h3>'
 +'<div class="muted small">共 '+qs.length+' 题 · 已做 '+done+' · '+(wrong?'错题 '+wrong+' · ':'')+'完成 '+pct+'%</div>'
 +'<div class="chap-meta">'+chapterBreakdown(qs)+'</div>'
 +'<div class="bar"><i style="width:'+pct+'%"></i></div>'
@@ -954,6 +957,7 @@ if(!q){ses.qids.splice(ses.idx,1);save(true);return vQuiz();}
 var ans=ses.answers[q.id]||"";
 var answered=Object.keys(ses.answers).filter(function(k){return String(ses.answers[k]).trim()!=="";}).length;
 var graded=ses.mode==="practice"&&ses.recorded[q.id]!==undefined;
+var revealed=ses.mode==="practice"&&!graded&&ses.revealed&&ses.revealed[q.id];
 /* 顶部常驻进度栏 */
 var h='<div class="quiz-top"><div class="qt-row"><div class="grow" style="min-width:0"><div class="qt-title">'+esc(ses.label||"练习")+'</div>'
 +'<div class="qt-sub">'+(ses.kind==="chapter"?"本章成套刷":ses.mode==="exam"?"模拟考试":"练习模式")+' · 第 '+(ses.idx+1)+' / '+ses.qids.length+' 题 · 已答 '+answered+'</div></div>'
@@ -977,7 +981,7 @@ if(isRight)cls="opt right";else if(sel)cls="opt wrong";
 h+='<button class="'+cls+'" onclick="pickOption(\''+q.id+'\',\''+letter+'\')"><span class="k">'+(q.type==="judge"?(o==="对"?"✓":"✕"):letter)+'</span><span>'+esc(o)+'</span></button>';
 });
 }else{
-h+='<textarea id="textAns" '+(q.type==="fill"?'style="min-height:62px" ':"")+'placeholder="'+(q.type==="fill"?"填写答案（多空用；分隔）":"写下你的解答过程…")+'">'+esc(ans)+'</textarea>';
+h+='<textarea id="textAns" '+(q.type==="fill"?'style="min-height:62px" onkeydown="if(event.key===\'Enter\'&&!event.shiftKey){event.preventDefault();submitText();}" ':"")+'placeholder="'+(q.type==="fill"?"填写答案（多空用；分隔）":"写下你的解答过程…")+'">'+esc(ans)+'</textarea>';
 }
 h+='<div class="toolrow"><button class="sm sec" onclick="toggleFav(\''+q.id+'\')">'+(q.fav?"★ 已收藏":"☆ 收藏")+'</button>'
 +'<button class="sm sec" onclick="openAI(\''+q.id+'\',\'explain\')">AI 讲解</button>'
@@ -985,21 +989,22 @@ h+='<div class="toolrow"><button class="sm sec" onclick="toggleFav(\''+q.id+'\')
 +(q.wrong?'<button class="sm sec" onclick="markMastered(\''+q.id+'\')">'+(q.mastered?"已掌握":"标记掌握")+'</button>':"")
 +'</div></div>';
 /* 答案区（与题目分开，提交后独立出现） */
-if(graded){
+if(graded||revealed){
 var ok=ses.recorded[q.id];
-h+='<div class="card azone"><div class="verdict '+(ok?"ok":"bad")+'"><span class="v-ic">'+(ok?"✓":"✕")+'</span>'+(ok?"回答正确":"回答错误")+'</div>'
+h+='<div class="card azone"><div class="verdict '+(revealed?"ok":ok?"ok":"bad")+'"><span class="v-ic">'+(revealed?"◎":ok?"✓":"✕")+'</span>'+(revealed?"对照参考答案，点下面自评":ok?"回答正确":"回答错误")+'</div>'
 +'<div class="a-body">'
-+'<div class="a-sec mine"><div class="a-label">我的答案</div><div class="a-content">'+rich(ans||"（未作答）")+'</div></div>'
-+'<div class="a-sec ans"><div class="a-label">正确答案</div><div class="a-content">'+rich(q.answer)+'</div></div>'
++(!revealed&&!ok&&q.type!=="single"&&q.type!=="judge"&&q.type!=="multi"?'<div class="a-sec mine"><div class="a-label">我的答案</div><div class="a-content">'+rich(ans||"（未作答）")+'</div></div>':"")
++'<div class="a-sec ans"><div class="a-label">'+(q.type==="essay"?"参考答案":"正确答案")+'</div><div class="a-content">'+rich(q.answer)+'</div></div>'
 +(q.explanation?'<div class="a-sec expl"><div class="a-label">解析</div><div class="a-content">'+rich(q.explanation)+'</div></div>':"")
++(revealed?'<div class="row"><button class="danger grow" onclick="selfGrade(false)">答错了</button><button class="okb grow" onclick="selfGrade(true)">答对了</button></div><p class="muted small" style="text-align:center;margin:8px 0 0">点自评后自动进入下一题</p>':"")
 +'</div></div>';
 }
 /* 底部常驻操作栏 */
-var needSubmit=ses.mode==="practice"&&!graded&&(q.type==="multi"||q.type==="fill"||q.type==="essay");
+var needSubmit=ses.mode==="practice"&&!graded&&!revealed&&(q.type==="multi"||q.type==="fill"||q.type==="essay");
 var last=ses.idx>=ses.qids.length-1;
 h+='<div class="actionbar"><div class="ab-row">'
 +'<button class="sec ab-side" '+(ses.idx===0?"disabled":"")+' onclick="navQ(-1)">上一题</button>'
-+(needSubmit?'<button class="ab-main" onclick="'+(q.type==="multi"?"submitCurrent()":"submitText()")+'">提交答案</button>'
++(revealed?'<button class="ab-main" disabled>点上方自评，自动下一题</button>':needSubmit?'<button class="ab-main" onclick="'+(q.type==="multi"?"submitCurrent()":"submitText()")+'">提交答案</button>'
 :ses.mode==="exam"?'<button class="sec ab-main" onclick="saveTextAns()">保存本题</button>'
 :'<button class="ab-main" onclick="'+(last?"finishSession()":"navQ(1)")+'">'+(last?(ses.mode==="exam"?"交卷":"完成练习"):"下一题")+'</button>')
 +(needSubmit||ses.mode==="exam"?'<button class="ab-side" onclick="'+(last?"finishSession()":"navQ(1)")+'">'+(last?"完成":"下一题")+'</button>':"")
@@ -1038,10 +1043,10 @@ function qMeta(q){
 var s=subj(q.subjectId),c=chap(q.chapterId),m=masteryOf(q);
 var dt=displayType(q);
 return '<div class="qhead">'+(q.type==="essay"?'<span class="tag sub '+subtypeClass(dt)+'">'+esc(dt)+'</span>':'<span class="tag type">'+esc(dt)+'</span>')
-+(s?'<span class="tag" style="background:'+s.color+'22;color:'+s.color+'">'+esc(s.name)+'</span>':"")
-+(c?'<span class="tag">'+esc(c.name)+'</span>':"")
++(c?'<span class="tag">'+esc(c.name.split(" ")[0])+'</span>':"")
 +(q.wrong&&!q.mastered?'<span class="tag red">错题</span>':"")
-+(m!==null?'<span class="tag green">掌握度 '+m+'%</span>':"")+'</div>';
++(q.fav?'<span class="tag orange">★</span>':"")
++(m!==null?'<span class="muted small">掌握度 '+m+'%</span>':"")+'</div>';
 }
 function startQuizTimer(){
 var ses=S.session;
@@ -1075,18 +1080,17 @@ var ses=S.session,q=ques(ses.qids[ses.idx]);
 if(!q||ses.recorded[q.id]!==undefined)return;
 var r=gradeQuestion(q,ses.answers[q.id]);
 if(r===null){
-/* 简答：自评 */
-openModal('<h2>参考答案</h2><div class="explain">'+rich(q.answer||"（未填写参考答案）")+'</div>'
-+(q.explanation?'<div class="explain"><h4>解析</h4>'+rich(q.explanation)+'</div>':"")
-+'<p class="small muted">对照后自评，或用 AI 判题获得给分与错因分析。</p><div class="row"><button class="danger grow" onclick="selfGrade(false)">答错了</button><button class="okb grow" onclick="selfGrade(true)">答对了</button></div>'
-+'<button class="sec" style="width:100%;margin-top:10px" onclick="closeModal();openAI(\''+q.id+'\',\'grade\')">AI 判题</button>');
+/* 主观题：内联展开参考答案，自评一键进下一题，不弹窗 */
+ses.revealed=ses.revealed||{};ses.revealed[q.id]=true;save(true);
 return;
 }
 ses.recorded[q.id]=r;recordAnswer(q,r);save(true);
 }
 function selfGrade(ok){
 var ses=S.session,q=ques(ses.qids[ses.idx]);
-ses.recorded[q.id]=ok;recordAnswer(q,ok);save(true);closeModal();render();
+ses.recorded[q.id]=ok;recordAnswer(q,ok);save(true);closeModal();
+if(ses.idx<ses.qids.length-1){ses.idx++;save(true);render();}
+else render();
 }
 function scrollToAnswer(){setTimeout(function(){var el=document.querySelector('.azone');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},60);}
 function submitCurrent(){gradeCurrent();save(true);render();scrollToAnswer();}
@@ -1100,7 +1104,8 @@ function finishSession(){
 syncTextAns();
 var ses=S.session;
 var un=ses.qids.filter(function(id){return ses.answers[id]===undefined||String(ses.answers[id]).trim()==="";}).length;
-confirmBox(ses.mode==="exam"?"确认交卷？":"结束练习？",(un?"还有 "+un+" 题未作答。":"全部题目已作答。")+"交卷后将判分并生成回顾。",ses.mode==="exam"?"交卷":"完成").then(function(ok){if(ok)submitExam();});
+if(!un){submitExam();return;}
+confirmBox(ses.mode==="exam"?"确认交卷？":"结束练习？","还有 "+un+" 题未作答，交卷后未答题按未作答判分。",ses.mode==="exam"?"交卷":"完成").then(function(ok){if(ok)submitExam();});
 }
 function submitExam(){
 var ses=S.session;if(!ses||ses.submitted)return;
@@ -1139,7 +1144,7 @@ h+='<div class="card" id="rev'+i+'">'+qMeta(q)
 +'<span class="tag '+(r===true?"green":r===false?"red":"orange")+'">'+(r===true?"正确":r===false?"错误":"待判")+'</span>'
 +'<div class="stem">'+rich(stemText(q))+'</div>'
 +(q.options&&q.options.length&&q.type!=="judge"?q.options.map(function(o,j){var L="ABCDEFGH"[j],isR=normLetters(q.answer).indexOf(L)>=0;return '<div class="opt result-opt'+(isR?" right":"")+'" style="cursor:default"><span class="k">'+L+'</span><span>'+esc(o)+(isR?" ✓":"")+'</span></div>';}).join(""):"")
-+'<div class="a-sec mine" style="margin-top:12px"><div class="a-label">我的答案</div><div class="a-content">'+rich(ses.answers[id]||"（未作答）")+'</div></div>'
++(r!==true?'<div class="a-sec mine" style="margin-top:12px"><div class="a-label">我的答案</div><div class="a-content">'+rich(ses.answers[id]||"（未作答）")+'</div></div>':"")
 +'<div class="a-sec ans"><div class="a-label">正确答案</div><div class="a-content">'+rich(q.answer)+'</div></div>'
 +(q.explanation?'<div class="a-sec expl"><div class="a-label">解析</div><div class="a-content">'+rich(q.explanation)+'</div></div>':"")
 +'<div class="row wrap" style="margin-top:10px"><button class="sm sec" onclick="toggleFav(\''+q.id+'\')">'+(q.fav?"★ 已收藏":"☆ 收藏")+'</button>'
@@ -1165,7 +1170,7 @@ var q=ques(qid);S.session.results[qid]=ok;recordAnswer(q,ok);save(true);render()
 function vBank(){
 var h=head("题库","共 "+S.questions.length+" 题 · 本地存储约 "+storageKB()+" KB");
 h+='<div class="row" style="margin-bottom:12px"><button class="grow" onclick="editQuestion()">＋ 手动加题</button><button class="sec grow" onclick="openImport()">粘贴/文件导入</button></div>';
-h+='<div class="card"><h2>章节管理</h2><div class="chips">'+S.subjects.map(function(s){return '<button class="chip '+(bankFilter.subject===s.id?'on':'')+'" onclick="bankFilter.subject=\''+s.id+'\';bankFilter.chapter=\'all\';render()"><span class="dot" style="background:'+s.color+'"></span> '+esc(s.name)+'</button>';}).join("")+'</div>';
+h+='<details class="card"><summary>章节管理</summary><div style="margin-top:12px"><div class="chips">'+S.subjects.map(function(s){return '<button class="chip '+(bankFilter.subject===s.id?'on':'')+'" onclick="bankFilter.subject=\''+s.id+'\';bankFilter.chapter=\'all\';render()"><span class="dot" style="background:'+s.color+'"></span> '+esc(s.name)+'</button>';}).join("")+'</div>';
 var sid=bankFilter.subject==="all"?S.subjects[0].id:bankFilter.subject;
 var chs=S.chapters.filter(function(c){return c.subjectId===sid;});
 if(!chs.length)h+='<p class="muted">本科暂无章节，按你的复习进度自己建。</p>';
@@ -1173,7 +1178,7 @@ chs.forEach(function(c){
 var n=S.questions.filter(function(q){return q.chapterId===c.id;}).length;
 h+='<div class="switchrow"><span class="grow">'+esc(c.name)+' <span class="muted">('+n+' 题)</span></span><button class="sm ghost" onclick="renameChapter(\''+c.id+'\')">改名</button><button class="sm ghost" style="color:var(--bad)" onclick="deleteChapter(\''+c.id+'\')">删除</button></div>';
 });
-h+='<button class="sec" style="width:100%;margin-top:10px" onclick="addChapter(\''+sid+'\')">＋ 新建章节（'+esc((subj(sid)||{}).name||"")+'）</button></div>';
+h+='<button class="sec" style="width:100%;margin-top:10px" onclick="addChapter(\''+sid+'\')">＋ 新建章节（'+esc((subj(sid)||{}).name||"")+'）</button></div></details>';
 h+='<div class="card"><input placeholder="搜索题干/解析…" value="'+esc(bankFilter.q)+'" oninput="bankFilter.q=this.value;bankLimit=40;renderBankList()">';
 h+='<div class="chips" style="margin-top:10px"><button class="chip '+(bankFilter.subject==="all"?'on':'')+'" onclick="bankFilter.subject=\'all\';bankFilter.chapter=\'all\';render()">全部科目</button>'
 +S.subjects.map(function(s){return '<button class="chip '+(bankFilter.subject===s.id?'on':'')+'" onclick="bankFilter.subject=\''+s.id+'\';bankFilter.chapter=\'all\';render()">'+esc(s.name)+'</button>';}).join("")+'</div>';
@@ -1201,10 +1206,10 @@ var list=filteredQuestions();
 if(!list.length)return '<div class="card empty"><div class="big">▦</div><p>没有符合条件的题目</p><p class="small">手动加题，或粘贴整章题目批量导入。</p></div>';
 var shown=list.slice(0,bankLimit);
 return shown.map(function(q){
-return '<div class="card qcard">'+qMeta(q)+(q.fav?'<span class="tag orange">★ 收藏</span>':"")
+return '<div class="card qcard">'+qMeta(q)
 +'<div class="stem" onclick="viewQuestion(\''+q.id+'\')">'+esc(stemText(q))+'</div>'
 +'<div class="ans-preview"><span class="ap-label">答案</span><span class="ap-text">'+esc(String(q.answer||"").split("\n")[0].slice(0,80))+'</span></div>'
-+'<div class="row wrap"><button class="sm sec" onclick="viewQuestion(\''+q.id+'\')">详情</button>'
++'<div class="bank-actions"><button class="sm sec" onclick="viewQuestion(\''+q.id+'\')">详情</button>'
 +'<button class="sm sec" onclick="editQuestion(\''+q.id+'\')">编辑</button>'
 +'<button class="sm sec" onclick="toggleFav(\''+q.id+'\')">'+(q.fav?"取消收藏":"收藏")+'</button>'
 +'<button class="sm sec" onclick="openAI(\''+q.id+'\',\'explain\')">AI 讲解</button>'
