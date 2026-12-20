@@ -236,7 +236,7 @@ def make_min_system():
     # Crystal and two grounded load capacitors.
     p.line([(x, 520), (1120, 520)])
     p.line([(x, 650), (1120, 650)])
-    p.crystal_v(1120, 520, 650, "X1　11.0592 MHz")
+    p.crystal_v(1120, 520, 650, "11.0592 MHz")
     p.line([(1120, 520), (960, 520)])
     p.cap_v(960, 520, 590, "C1", "30 pF")
     p.ground(960, 590)
@@ -303,7 +303,7 @@ def draw_led_bank(p: Page, pins, chip_x: int, values: str, diode_to_mcu: bool,
             outx = x0+485
         p.line([(outx, y), pins[i+1]])
         if label_near_led:
-            p.txt(x0+112, y-50, led_label, 15, anchor="ma")
+            p.txt(outx+95, y-17, led_label, 15, anchor="lm")
         else:
             p.txt(outx+95, y-17, led_label, 15, anchor="lm")
     if label_note:
@@ -344,7 +344,7 @@ def make_water_led():
     p.ground(1510, 1060)
     # Series button and R10 from VCC to RST, routed below the node.
     p.vcc(900, 1110, "+5V")
-    p.button_h(900, 1120, 1110, "SR")
+    p.button_h(900, 1120, 1110, "")
     p.resistor_h(1120, 1450, 1110, "R10", "1 kΩ")
     p.line([(1450, 1110), (1710, 1110), (1710, sy)])
     # EA tied to +5 V; ALE/PSEN remain open stubs as shown in the photograph.
@@ -353,7 +353,7 @@ def make_water_led():
     p.notes([
         "按原图标注：U1 为 AT89C52，PSEN 旁误印 RSEN；该误印保留在注记中。",
         "C1=C2=30 pF；C3=10 μF；R9=10 kΩ；按键支路 R10=1 kΩ。EA(31) 接 VCC。",
-        "原图未给 RST 的明确手动复位电阻网络标值之外参数；VCC/GND 芯片脚未画。",
+        "按键原图未标位号；VCC(40)/GND(20) 原图未画连接，本图仅保留引脚桩。",
     ], y=1485)
     p.save("fig5-2-water-led.png")
 
@@ -404,7 +404,7 @@ def make_lcd1602():
     p.net_label(px, py+68, "VEE", "right")
     p.d.polygon([(px-12, py+49),(px+12,py+49),(px,py+68)], fill=BLACK)
     supply_mcu_pin(p, pins, 31, "+5V")
-    p.txt(115, 1325, "MCU 未接脚按原图保留短桩；EA(31) 接 +5V，ALE/PSEN 未接。", 18, fill=GRAY)
+    p.txt(115, 1325, "MCU 未接脚按原图保留短桩；EA(31) 接 +5V，ALE/PSEN（原图印 RSEN）未接。", 18, fill=GRAY)
     p.notes([
         "LCD pin 1 VSS→GND；2 VDD→+5V；3 VEE→RV1 滑动端；4/5/6 分别接 P3.0/P3.1/P3.2。",
         "LCD pin 7–14 D0–D7 分别接 P2.0–P2.7（MCU pin 21–28）；15/16 原图未画。",
@@ -453,14 +453,14 @@ def make_interrupt(two=False):
         p.ground(gx, yy+30)
     p.notes([
         ("图 6-10 原图芯片字样是 AT89C512，按原标保留；图 6-11 是 AT89C52。" if not two else "图 6-11：K1 接 INT0，K2 接 INT1；两路上拉阻值原图未标。"),
-        "EA(31) 接 VCC；VCC(40)/GND(20) 未画；RST、XTAL1/2、ALE、PSEN 仅短引线，未补复位/晶振电路。",
+        "EA(31) 接 VCC；VCC(40)/GND(20) 原图未画连接、仅引脚桩；RST、XTAL1/2、ALE、PSEN 仅短引线，未补复位/晶振电路。",
         ("D0 标注 LED-YELLOW；D0–D7 阴极分别经 R7–R14=470 Ω 接 P1.0–P1.7。" if not two else "D0–D7 阴极分别经 R7–R14=470 Ω 接 P1.0–P1.7；D0 标注 LED-YELLOW。"),
     ], y=1480)
     p.save("fig6-11-int01.png" if two else "fig6-10-int0.png")
 
 
 def make_timer_led():
-    p = Page("图 7-13　例 7-1：定时中断控制 LED 闪亮", "公共端接 VCC；P1.0–P1.7 输出低电平时点亮。", 3000, 1800)
+    p = Page("图 7-13　例 7-1：定时中断控制 LED 闪亮", "D1–D8 公共端接 VCC，经 R2–R9=100 Ω 接 P1.0–P1.7，低电平点亮。", 3000, 1800)
     pins = draw_mcu40(p, 1900, 250, "U1　AT89C52", step=44, w=450)
     draw_led_bank(p, pins, 1900, "100 Ω", True, 2, lead_x=300, label_prefix="D",
                   label_note="D1–D8 原图以实心圆表示，未标 LED 符号极性",
@@ -490,14 +490,14 @@ def make_timer_led():
     p.ground(1210, 1400)
     p.vcc(1335, 1360, "+5V")
     p.line([(1335, 1360), (1335, 1400)])
-    p.button_h(1335, 1495, 1400, "S1")
+    p.button_h(1335, 1495, 1400, "")
     p.resistor_h(1495, 1690, 1400, "R10", "220 Ω")
     p.line([(1690, 1400), (1690, 1280)])
     supply_mcu_pin(p, pins, 31, "+5V")
     p.notes([
         "D1–D8 的原图画法未标极性；按其公共端接 VCC 的连线标示为阳极公共，不增添器件型号。",
-        "X1 频率原图未标；正文给出 12 MHz。C1=C2=22 pF，C3=10 μF，R1=10 kΩ，R10=220 Ω。",
-        "EA(31) 接 VCC；ALE/PSEN 未接；VCC(40)/GND(20) 原图未画。",
+        "X1 频率图未标；正文为 11.0592 MHz。C1=C2=22 pF，C3=10 μF，R1=10 kΩ，R10=220 Ω，R2–R9=100 Ω。",
+        "EA(31) 接 VCC；ALE/PSEN 未接；VCC(40)/GND(20) 原图未画连接、仅引脚桩；复位按键未标位号。",
     ], y=1505)
     p.save("fig7-13-timer-led.png")
 
@@ -523,6 +523,8 @@ def make_dot_matrix():
     for name, yy in input_y.items():
         p.line([(dx-55, yy), (dx, yy)], 3)
         p.txt(dx+15, yy, name, 19, anchor="lm")
+        pin_no = {"A":"23","B":"22","C":"21","D":"20","E1":"脚号未标","E2":"脚号未标"}[name]
+        p.txt(dx+58, yy, pin_no, 15, fill=GRAY, anchor="lm")
     for i in range(16):
         yy = dy+125+i*step
         p.line([(dx+dw, yy), (dx+dw+58, yy)], 3)
@@ -596,9 +598,9 @@ def make_dot_matrix():
             p.line([(xx, ytop+108),(xx, ytop+140)],2)
             p.txt(xx, ytop+146, f"C{cbase+val}", 15, anchor="ma")
     p.notes([
-        "P1.0–P1.3→74HC154 A–D；E1、E2 低有效，接 GND。Y0–Y15 脚号依次 1–11、13–17（无 12 脚输出）。",
+        "P1.0–P1.3→74HC154 A(23)/B(22)/C(21)/D(20)；E1、E2 低有效接 GND（脚号原图未标）。Y0–Y15 脚号依次 1–11、13–17（无 12 脚输出）。",
         "RP1 pin1→VCC、pin2–9→P0.0–P0.7/C0–C7；RP2 pin1→VCC、pin2–9→P2.7–P2.0/C15–C8；阻值未标。",
-        "原图把第二个 L5 印作 L5（按顺序应为 L6）；门输入/输出脚号照图保留。原图未标 74LS04 封装数量/位号。",
+        "原图把 L6 误印为 L5（图中标 L5*）；74LS04 门输入/输出脚号照图保留，原图未标封装数量/位号。",
         "点阵按 R0–R15、C0–C15 网络标号复现；物理脚序不清，原图一路将 L6 误印为 L5，未猜点阵物理脚号。",
     ], y=1570)
     p.save("fig5-14-dot-matrix.png")
@@ -673,18 +675,19 @@ def make_dac0832():
     p.net_label(*dacpins[19], "+5V", "right")
     p.net_label(*dacpins[20], "+5V", "right")
     p.net_label(*dacpins[9], "OUT / pin9", "left")
+    p.net_label(*dacpins[8], "VREF / pin8", "left")
     # Reference network around RV1, Zener and C5.
     gx, gy = 2090, 1370
     p.txt(gx+210, gy-72, "RV1 / D1 / C5 网络", 20, True, anchor="mm")
     p.ground(gx+80, gy)
     p.resistor_v(gx+220, gy, gy+220, "RV1", "1 kΩ")
     p.line([(gx+80, gy),(gx+220,gy)])
-    # The printed source marks DAC pin 9 as "out" and routes it to RV1's wiper.
-    # Keep that connection; the source leaves the VREF (pin 8) stub unconnected.
+    # Photo check: pin 8 (VREF) wire runs down to the RV1 wiper;
+    # pin 9 (RFB) is only an "out" terminal stub, not tied to U3.
     wy = gy+110
     p.line([(gx+130, wy), (gx+194, wy)], 3)
     p.d.polygon([(gx+180,wy-11),(gx+180,wy+11),(gx+198,wy)], fill=BLACK)
-    p.net_label(gx+130, wy, "OUT / pin9", "left")
+    p.net_label(gx+130, wy, "VREF / pin8", "left")
     p.line([(gx+220,gy+220),(gx+520,gy+220)])
     # D1 zener: cathode at common GND rail, anode on lower node.
     p.d.line([(gx+360,gy),(gx+360,gy+84)], fill=BLACK, width=4)
@@ -734,8 +737,8 @@ def make_dac0832():
     p.line([(ux+70,uy+140),(ux+70,uy+175)])
     p.notes([
         "U2 P3.2/INT0(12)→DAC CS(1)，P3.6/WR(16)→WR1(2)；P2.0–P2.7→DI0–DI7，各经 R3–R10=10 kΩ 上拉；CS/WR1/WR2/XFER 为低有效。",
-        "原图把 DAC pin 9（RFB）标为 OUT，并连到 RV1 滑动端；VREF pin 8 仅留短桩。按照片保留，建议核对教材原图接法。",
-        "按原照片核对 U3：pin 4 接 −12 V；pin 5 接 R11(4.7 kΩ)下端。交接清单把 pin 5 写成 −12 V，与照片不符。",
+        "DAC pin 8（VREF）接 RV1 滑动端；pin 9（RFB）原图标 out、仅引出端子，未连 U3（按原照片核对）。",
+        "U3：pin 7 接 +12 V；pin 4、pin 5 与 R11(4k7) 下端同接 −12 V；pin 6 输出 out 接示波器 A 端。",
         "U2 的 XTAL1/2、RST、PSEN、ALE、EA 仅短桩；VCC/GND 未画。U3 pin 1、8 原图未接。D1、RV1、C5、R12 连接按照片。",
     ], y=1930)
     p.save("fig11-4-dac0832.png")
