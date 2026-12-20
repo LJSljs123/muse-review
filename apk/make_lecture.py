@@ -54,6 +54,15 @@ def fill_stem(q):
         stem = re.sub(r"_{2,}", f"**{p}**", stem, count=1)
     return stem
 
+SUBTYPES = ["综合应用", "程序分析", "程序设计", "编程", "简答"]
+def subtype_of(q):
+    m = re.match(r"【([^】]*)】", q["stem"])
+    lab = m.group(1) if m else ""
+    for k in SUBTYPES:
+        if k in lab:
+            return "简答·自出题" if k == "简答" and "自出题" in lab else k
+    return "简答"
+
 def question_md(q, no):
     t = q["type"]
     lines = []
@@ -77,7 +86,8 @@ def question_md(q, no):
             lines.append(f"> 纠正：{q['explanation'].strip()}")
     else:  # essay 主观题：完整题干+参考答案+解析
         stem_lines = q["stem"].strip().split("\n")
-        lines.append(f"#### {no}. {stem_lines[0].strip()}")
+        first = re.sub(r"^【[^】]*】\s*", "", stem_lines[0].strip())
+        lines.append(f"#### {no}. 【{subtype_of(q)}】{first}")
         if len(stem_lines) > 1:
             lines.append("")
             lines.append(render_text_block("\n".join(stem_lines[1:])))
@@ -104,8 +114,8 @@ sections_js = [{
           "- **填空题**：答案已填入空内并**加粗**，连题干一起读。\n"
           "- **单项选择题**：全部选项列出，正确选项**加粗带 ✓**。\n"
           "- **判断题**：题末标 **（√）/（×）**，错题附一句纠正。\n"
-          "- **主观题**：完整题干 + 参考答案 + 解析，代码与引脚齐全。\n\n"
-          "看完一章，点下方「去刷题」做本章题检验。\n",
+          "- **主观题**：题号后标类型（简答 / 程序分析 / 程序设计 / 编程 / 综合应用），完整题干 + 参考答案 + 解析，代码与引脚齐全。\n\n"
+          "看完一章，点下方按钮成套刷本章全部题（填空→单选→判断→主观题）。\n",
 }]
 full = ["# 单片机讲义（标准题目版）\n\n共222题。填空答案填入空内加粗；单选正确选项加粗带✓；判断标√/×、错题附纠正；主观题完整答案+解析。\n"]
 
@@ -113,6 +123,10 @@ for ch in chapters:
     cqs = [q for q in qs if q["chapterId"] == ch["id"]]
     counts = {t: sum(1 for q in cqs if q["type"] == t) for t, _ in SECTIONS}
     summary = " · ".join(f"{name}{counts[t]}" for t, name in SECTIONS if counts[t])
+    from collections import Counter
+    sub = Counter(subtype_of(q) for q in cqs if q["type"] == "essay")
+    if sub:
+        summary += "（" + "、".join(f"{k}{v}" for k, v in sub.items()) + "）"
     body = [f"## {ch['name']}", "", f"> 本章共 {len(cqs)} 题：{summary}", ""]
     si = 0
     for t, name in SECTIONS:
