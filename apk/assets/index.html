@@ -135,6 +135,57 @@ html[data-theme=dark] .lec strong{background:linear-gradient(transparent 62%,rgb
 var TYPE_NAMES={single:"单选",multi:"多选",judge:"判断",fill:"填空",essay:"简答/计算"};
 function normText(s){return String(s==null?"":s).trim().toLowerCase().replace(/\s+/g,"").replace(/[。．.，,；;：:]$/,"");}
 function normLetters(s){return String(s==null?"":s).toUpperCase().replace(/[^A-Z]/g,"").split("").filter(function(c,i,a){return a.indexOf(c)===i;}).sort().join("");}
+function normFillPart(s){
+var t=String(s==null?"":s).trim().toLowerCase();
+t=t.replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xfee0);});
+t=t.replace(/＋/g,"+").replace(/－/g,"-").replace(/[～〜—–]/g,"~").replace(/至/g,"~");
+t=t.replace(/μ/g,"u").replace(/℃/g,"").replace(/°c/g,"").replace(/\s+/g,"");
+t=t.replace(/\+(?=\d)/g,"").replace(/[。．.，,；;：:]$/,"");
+t=t.replace(/(khz|kbit\/s|kbps)$/,"k").replace(/(hz|bit\/s|bps)$/,"");
+t=t.replace(/^(\d+(?:\.\d+)?)(us|ms|mv|v)$/,"$1");
+if(/^\d+(?:\.\d+)?$/.test(t)){var n=parseFloat(t);if(n>=1000&&n%1000===0)t=String(n/1000)+"k";}
+return t;
+}
+function splitFillParts(s,isAnswer){
+var t=String(s==null?"":s).trim().replace(/[。．.]$/,"");
+var parts=t.split(/[；;]/).map(function(x){return x.trim();}).filter(Boolean);
+if(parts.length===1&&t.indexOf("、")>=0)parts=t.split("、").map(function(x){return x.trim();}).filter(Boolean);
+if(!isAnswer&&parts.length===1){
+var byComma=t.split(/[,，\n]/).map(function(x){return x.trim();}).filter(Boolean);
+if(byComma.length>1)parts=byComma;
+}
+return parts;
+}
+function fillPartVariants(part){
+var out=[normFillPart(part)];
+var m=String(part).match(/^(.*?)（([^）]*)）(.*)$/);
+if(m){
+out.push(normFillPart(m[1]+m[3]));
+m[2].split("/").forEach(function(x){out.push(normFillPart(x));});
+}
+var slash=String(part).match(/^([A-Za-z]{2,})\/([A-Za-z]{2,})$/);
+if(slash){out.push(normFillPart(slash[1]));out.push(normFillPart(slash[2]));}
+return out.filter(Boolean);
+}
+function gradeFill(answer,user){
+var alts=String(answer||"").split(/[|｜]/);
+for(var a=0;a<alts.length;a++){
+var exp=splitFillParts(alts[a],true);
+var got=splitFillParts(user,false);
+if(got.length!==exp.length&&exp.length===1)got=[String(user).trim()];
+if(got.length!==exp.length&&exp.length>1){
+var bySpace=String(user).trim().split(/\s+/).filter(Boolean);
+if(bySpace.length===exp.length)got=bySpace;
+}
+if(got.length!==exp.length)continue;
+var ok=true;
+for(var i=0;i<exp.length;i++){
+if(fillPartVariants(exp[i]).indexOf(normFillPart(got[i]))<0){ok=false;break;}
+}
+if(ok)return true;
+}
+return false;
+}
 function gradeQuestion(q,user){
 if(user==null||String(user).trim()==="")return null;
 if(q.type==="single")return normLetters(user)===normLetters(q.answer);
@@ -144,11 +195,7 @@ var map={"对":"对","正确":"对","是":"对","√":"对","true":"对","t":"�
 var a=map[normText(q.answer)]||normText(q.answer),u=map[normText(user)]||normText(user);
 return a===u;
 }
-if(q.type==="fill"){
-var alts=String(q.answer||"").split(/[|｜]/).map(normText).filter(Boolean);
-var u2=normText(user);
-return alts.indexOf(u2)>=0;
-}
+if(q.type==="fill")return gradeFill(q.answer,user);
 return null; /* essay 需自评/AI判题 */
 }
 function expandInlineOptions(line){
